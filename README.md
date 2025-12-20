@@ -45,4 +45,4 @@ A premium, modern, and responsive Library Management System built with Vanilla J
 -   **JavaScript**: ES6 Modules, Classes, LocalStorage API.
 
 ---
-*Created by [Prateek]*
+*Created by [Prateek Mishra]*
