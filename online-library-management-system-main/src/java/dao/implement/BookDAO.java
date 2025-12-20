@@ -609,7 +609,6 @@ public boolean addToTotalCopies(int bookId, int quantityToAdd) {
     }
 
     // Cập nhật số lượng sách còn lại
-    @Override
     public boolean updateBookQuantity(int bookId, int newQuantity) {
         Connection cn = null;
         try {
@@ -631,6 +630,17 @@ public boolean addToTotalCopies(int bookId, int quantityToAdd) {
             } catch (SQLException e) {
                 e.printStackTrace();
             }
+        }
+    }
+
+    // [NEW] Method for Transactional Update (accepts Connection)
+    public boolean updateAvailableCopies(Connection conn, int bookId, int delta) throws SQLException {
+        String sql = "UPDATE [dbo].[books] SET available_copies = available_copies + ? WHERE id = ?";
+        try (PreparedStatement st = conn.prepareStatement(sql)) {
+            st.setInt(1, delta);
+            st.setInt(2, bookId);
+            int rowsAffected = st.executeUpdate();
+            return rowsAffected > 0;
         }
     }
 

@@ -9,7 +9,7 @@ build/
 !**/src/test/**/build/
 
 ### enviroment
-**/DBConnection.java
+
 
 **/nbproject/
 

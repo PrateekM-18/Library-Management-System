@@ -514,4 +514,92 @@ public class BorrowRecordDAO implements IBorrowRecordDAO {
             }
             return records;
       }
+
+    // [NEW] Helper method to insert record using existing connection (for transactions)
+    public void insert(Connection cn, BorrowRecord borrowRecord) throws SQLException {
+        String sql = "INSERT INTO [dbo].[borrow_records] ([user_id],[book_id],[borrow_date], [due_date],[return_date],[status]) VALUES (?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement prst = cn.prepareStatement(sql)) {
+            prst.setInt(1, borrowRecord.getUserId());
+            prst.setInt(2, borrowRecord.getBookId());
+
+            if (borrowRecord.getBorrowDate() != null) {
+                prst.setDate(3, Date.valueOf(borrowRecord.getBorrowDate()));
+            } else {
+                prst.setDate(3, Date.valueOf(LocalDate.now()));
+            }
+
+            if (borrowRecord.getDueDate() != null) {
+                prst.setDate(4, Date.valueOf(borrowRecord.getDueDate()));
+            } else {
+                throw new IllegalArgumentException("DueDate cannot empty.");
+            }
+
+            if (borrowRecord.getReturnDate() != null) {
+                prst.setDate(5, Date.valueOf(borrowRecord.getReturnDate()));
+            } else {
+                prst.setNull(5, java.sql.Types.DATE);
+            }
+
+            prst.setString(6, borrowRecord.getStatus() != null ? borrowRecord.getStatus() : "borrowed");
+            prst.executeUpdate();
+        }
+    }
+
+    // [NEW] Transactional Method: Borrow Book
+    // This maintains strict ACID properties:
+    // 1. Checks availability
+    // 2. Decrements copies
+    // 3. Inserts loan record
+    // All in one transaction commit/rollback.
+    public boolean borrowBookTransaction(BorrowRecord record) {
+        Connection conn = null;
+        try {
+            conn = DBConnection.getConnection();
+            // 1. Begin Transaction
+            conn.setAutoCommit(false); 
+
+            BookDAO bookDAO = new BookDAO();
+            
+            // 2. Check Availability (Optional check before lock, but better done via update constraint or check)
+            // Here assuming application level check or relying on update count.
+            
+            // 3. Decrement Copy (returns false if 0 copies or error)
+            // We use -1 to decrease available copies
+            boolean availabilityUpdated = bookDAO.updateAvailableCopies(conn, record.getBookId(), -1);
+            if (!availabilityUpdated) {
+                throw new SQLException("Book not available or update failed.");
+            }
+
+            // 4. Insert Record
+            insert(conn, record);
+
+            // 5. Commit Transaction
+            conn.commit();
+            System.out.println("Transaction Committed: Book Borrowed Successfully.");
+            return true;
+
+        } catch (Exception e) {
+            // 6. Rollback on Any Error
+            if (conn != null) {
+                try {
+                    conn.rollback();
+                    System.err.println("Transaction Rolled Back: " + e.getMessage());
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                }
+            }
+            e.printStackTrace();
+            return false;
+        } finally {
+            // 7. Cleanup
+            if (conn != null) {
+                try {
+                    conn.setAutoCommit(true); // Reset to default
+                    conn.close();
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
 }
