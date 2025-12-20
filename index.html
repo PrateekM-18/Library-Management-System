@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Library</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-book-open-reader"></i>
+                Lumina
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" data-nav="browse">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Browse
+                </li>
+                <li class="nav-item" data-nav="favorites">
+                    <i class="fa-regular fa-heart"></i>
+                    Favorites
+                </li>
+                <li class="nav-item" data-nav="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    History
+                </li>
+                <li class="nav-item" data-nav="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" class="search-input" placeholder="Search books, authors, categories...">
+                </div>
+                <div class="sort-wrapper">
+                    <select id="sortSelect" class="form-input"
+                        style="width: auto; padding: 0.75rem 2rem 0.75rem 1rem; cursor: pointer;">
+                        <option value="newest">Newest First</option>
+                        <option value="title">Title (A-Z)</option>
+                        <option value="rating">Rating (High-Low)</option>
+                    </select>
+                </div>
+                <button class="add-btn" id="openModalBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Book
+                </button>
+            </header>
+
+            <div class="categories" id="categoryList">
+                <!-- Categories injected here -->
+            </div>
+
+            <div class="book-grid" id="bookGrid">
+                <!-- Books injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Book Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add New Book</h2>
+                <button class="close-modal" id="closeModalBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="addBookForm">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-input" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Author</label>
+                    <input type="text" class="form-input" name="author" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="form-input" name="category" required>
+                        <option value="Classic">Classic</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Design">Design</option>
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Self-Help">Self-Help</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Cover URL</label>
+                    <input type="url" class="form-input" name="cover" placeholder="https://... (optional)">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Summary</label>
+                    <textarea class="form-input" name="summary" rows="3" placeholder="Enter book summary..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Add Book</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Book Details Modal -->
+    <div class="modal-overlay" id="detailsModalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="detailsTitle">Book Title</h2>
+                <button class="close-modal" id="closeDetailsBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="book-details-content">
+                <div class="details-grid">
+                    <img src="" alt="" id="detailsCover" class="details-cover">
+                    <div class="details-info">
+                        <p class="details-meta"><strong>Author:</strong> <span id="detailsAuthor"></span></p>
+                        <p class="details-meta"><strong>Category:</strong> <span id="detailsCategory"></span></p>
+                        <p class="details-meta"><strong>Rating:</strong> <span id="detailsRating"></span>/5</p>
+                        <p class="details-meta"><strong>Status:</strong> <span id="detailsStatus"></span></p>
+                        <div class="details-summary-section">
+                            <h3>Summary</h3>
+                            <p id="detailsSummary" class="details-text">No summary available.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
