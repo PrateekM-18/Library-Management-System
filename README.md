@@ -1,4 +1,4 @@
-# Lumina Library Management System
+# Online Library Management System
 
 A premium, modern, and responsive Library Management System built with Vanilla JavaScript. This application allows users to manage a collection of books, track borrowing status, and maintain a history of actions.
 
@@ -45,4 +45,4 @@ A premium, modern, and responsive Library Management System built with Vanilla J
 -   **JavaScript**: ES6 Modules, Classes, LocalStorage API.
 
 ---
-*Created by [Your Name/Prateek]*
+*Created by [Prateek]*
